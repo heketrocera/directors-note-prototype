@@ -1,18 +1,1092 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+
+
+/* ===================================
+   01. GLOBAL DESIGN SYSTEM
+=================================== */
+
 :root {
-    --color-background: #0f0e00;
-    --color-text: #ffc800;
+  --black: #090909;
+  --panel: #111111;
+  --yellow: #f4e600;
+  --white: #eaeae3;
+  --muted: #999b91;
+  --line: #33342e;
+  --glow: rgba(244, 230, 0, .25);
+
+  --display: 'Space Grotesk', sans-serif;
+  --mono: 'Space Mono', monospace;
+  --osd: 'Share Tech Mono', monospace;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
 body {
-    background-color: var(--color-background);
-    color: var(--color-text);
-    font-family: 'baskerville', Courier, monospace;
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font: 16px/1.6 var(--display);
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color .25s,
+    text-shadow .25s,
+    background .25s,
+    box-shadow .25s;
+}
+
+a:hover {
+  color: var(--yellow);
+  text-shadow: 0 0 12px var(--glow);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 5px;
+}
+
+.shell {
+  width: min(93%, 1440px);
+  margin: auto;
+}
+
+
+/* ===================================
+   02. ANALOGUE GRAIN AND SCANLINES
+=================================== */
+
+.grain {
+  position: fixed;
+  inset: -20%;
+  z-index: 99;
+  pointer-events: none;
+  opacity: .12;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+
+  animation: grain .6s steps(1) infinite;
+}
+
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(2%, -3%);
+  }
+
+  50% {
+    transform: translate(-3%, 2%);
+  }
+
+  75% {
+    transform: translate(3%, 3%);
+  }
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  pointer-events: none;
+  opacity: .12;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, .7) 4px,
+    transparent 5px
+  );
+}
+
+
+/* ===================================
+   03. TECHNICAL DIVIDERS
+=================================== */
+
+.technical-divider {
+  position: relative;
+  height: 19px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.technical-divider::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: var(--yellow);
+  opacity: .65;
+}
+
+.technical-divider::after {
+  content: '';
+  position: absolute;
+  left: 35%;
+  width: 30%;
+  height: 12px;
+
+  background: repeating-linear-gradient(
+    115deg,
+    var(--yellow) 0px,
+    var(--yellow) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+
+  border-left: 3px solid var(--black);
+  border-right: 3px solid var(--black);
+
+  opacity: .7;
+}
+
+.short-divider {
+  width: 110px;
+  height: 7px;
+  margin: 25px 0;
+
+  background: repeating-linear-gradient(
+    120deg,
+    var(--yellow) 0px,
+    var(--yellow) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+.ticks {
+  flex: 1;
+  height: 8px;
+  margin: 0 12px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    var(--yellow) 0px,
+    var(--yellow) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+
+  opacity: .3;
+}
+
+.square {
+  display: inline-block;
+  background: var(--yellow);
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+}
+
+
+/* ===================================
+   04. HEADER
+=================================== */
+
+header {
+  padding: 12px 0 18px;
+}
+
+.system-bar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  color: var(--yellow);
+  font: 11px/1.5 var(--osd);
+  letter-spacing: .1em;
+
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 28px 0;
+}
+
+.logo {
+  font-family: var(--display);
+  font-size: clamp(60px, 10vw, 135px);
+  font-weight: 700;
+  line-height: .8;
+  letter-spacing: -.12em;
+  padding-right: .12em;
+}
+
+.logo span {
+  color: var(--yellow);
+}
+
+.tag {
+  font: 12px/1.65 var(--osd);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tag span {
+  color: var(--yellow);
+}
+
+.primary,
+.secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(12px, 2.5vw, 30px);
+}
+
+.primary {
+  font: 13px var(--mono);
+  text-transform: uppercase;
+}
+
+.secondary {
+  padding: 15px 0 6px;
+  color: var(--muted);
+  font: 12px var(--osd);
+  text-transform: uppercase;
+}
+
+.nav-label {
+  color: var(--yellow);
+}
+
+.primary a:hover,
+.secondary a:hover {
+  color: var(--yellow);
+  text-shadow:
+    0 0 6px var(--yellow),
+    0 0 18px var(--glow);
+}
+
+
+/* ===================================
+   05. HERO COMPOSITION
+=================================== */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(30px, 6vw, 100px);
+  align-items: center;
+  padding: 65px 0 90px;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.hero h1 {
+  font-size: clamp(45px, 6.5vw, 100px);
+  font-weight: 600;
+  line-height: .95;
+  letter-spacing: -.06em;
+  margin: 20px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 40ch;
+  margin-bottom: 30px;
+}
+
+.kicker {
+  font: 12px/1.5 var(--osd);
+  letter-spacing: .09em;
+  color: var(--yellow);
+}
+
+.reference {
+  margin-top: 30px;
+  color: var(--muted);
+  font: 10px/1.6 var(--mono);
+  letter-spacing: .08em;
+}
+
+
+/* ===================================
+   06. ARTICLE BUTTONS
+=================================== */
+
+.read {
+  display: inline-block;
+  padding: 11px 21px;
+
+  border: 1px solid var(--yellow);
+  background: transparent;
+
+  color: var(--yellow);
+  font: 12px var(--osd);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+
+  transition:
+    background .25s,
+    box-shadow .25s,
+    color .25s;
+}
+
+.read::before {
+  content: '[ ';
+  opacity: .7;
+}
+
+.read::after {
+  content: ' ]';
+  opacity: .7;
+}
+
+.read:hover {
+  background: var(--yellow);
+  color: var(--black);
+  text-shadow: none;
+
+  box-shadow:
+    0 0 10px var(--glow),
+    0 0 28px var(--glow);
+}
+
+
+/* ===================================
+   07. FILM IMAGE CONTAINERS
+=================================== */
+
+.still {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #151515;
+  border: 1px solid var(--line);
+
+  aspect-ratio: var(--ratio, 1.37);
+
+  transition:
+    border-color .4s,
+    box-shadow .4s;
+}
+
+.still img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  color: #777;
+  font: 12px var(--osd);
+
+  filter:
+    brightness(.85)
+    saturate(.8);
+
+  transition:
+    filter .5s ease,
+    transform .7s ease;
+}
+
+/* Change contain to cover if you
+   prefer images to fill their frames. */
+
+.academy {
+  --ratio: 1.37;
+}
+
+.super16 {
+  --ratio: 1.66;
+}
+
+.scope {
+  --ratio: 2.39;
+}
+
+.widescreen {
+  --ratio: 1.85;
+}
+
+.standard8 {
+  --ratio: 1.33;
+}
+
+
+/* ===================================
+   08. CAMCORDER VIEWFINDER
+=================================== */
+
+.viewfinder {
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  z-index: 2;
+
+  --corner: 20px;
+  --bracket: rgba(244, 230, 0, .8);
+
+  background:
+
+    /* Top left */
+    linear-gradient(var(--bracket), var(--bracket))
+      top left / var(--corner) 1px,
+
+    linear-gradient(var(--bracket), var(--bracket))
+      top left / 1px var(--corner),
+
+    /* Top right */
+    linear-gradient(var(--bracket), var(--bracket))
+      top right / var(--corner) 1px,
+
+    linear-gradient(var(--bracket), var(--bracket))
+      top right / 1px var(--corner),
+
+    /* Bottom left */
+    linear-gradient(var(--bracket), var(--bracket))
+      bottom left / var(--corner) 1px,
+
+    linear-gradient(var(--bracket), var(--bracket))
+      bottom left / 1px var(--corner),
+
+    /* Bottom right */
+    linear-gradient(var(--bracket), var(--bracket))
+      bottom right / var(--corner) 1px,
+
+    linear-gradient(var(--bracket), var(--bracket))
+      bottom right / 1px var(--corner);
+
+  background-repeat: no-repeat;
+
+  opacity: .6;
+
+  transition:
+    inset .35s ease,
+    opacity .35s ease,
+    filter .35s ease;
+}
+
+.osd {
+  position: absolute;
+  z-index: 3;
+  color: var(--yellow);
+  font: 11px var(--osd);
+  letter-spacing: .1em;
+  text-shadow: 1px 1px 2px #000;
+  pointer-events: none;
+  opacity: .8;
+}
+
+.osd-top {
+  top: 25px;
+  left: 25px;
+}
+
+.osd-bottom {
+  bottom: 25px;
+  right: 25px;
+}
+
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translate(-50%, -50%);
+  opacity: .4;
+  pointer-events: none;
+}
+
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background: var(--yellow);
+}
+
+.crosshair::before {
+  width: 15px;
+  height: 1px;
+  top: 7px;
+}
+
+.crosshair::after {
+  width: 1px;
+  height: 15px;
+  left: 7px;
+}
+
+
+/* ===================================
+   09. FRAME METADATA
+=================================== */
+
+.frame-label,
+.frame-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: var(--yellow);
+  font: 11px/1.5 var(--osd);
+  letter-spacing: .08em;
+}
+
+.frame-label {
+  padding: 7px 0;
+}
+
+.frame-footer {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.frame-label span:last-child {
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+}
+
+
+/* ===================================
+   10. ARTICLE HOVER EFFECT
+=================================== */
+
+.entry:hover .still,
+.entry:focus-within .still,
+.hero-image:hover .still,
+.hero-image:focus-visible .still {
+
+  border-color: var(--yellow);
+
+  box-shadow:
+    0 0 8px rgba(244, 230, 0, .25),
+    0 0 28px rgba(244, 230, 0, .12),
+    0 0 65px rgba(244, 230, 0, .06);
+}
+
+.entry:hover img,
+.entry:focus-within img,
+.hero-image:hover img,
+.hero-image:focus-visible img {
+
+  filter:
+    brightness(1.08)
+    saturate(1);
+}
+
+.entry:hover .viewfinder,
+.entry:focus-within .viewfinder,
+.hero-image:hover .viewfinder,
+.hero-image:focus-visible .viewfinder {
+
+  inset: 8px;
+  opacity: 1;
+
+  filter: drop-shadow(
+    0 0 4px var(--yellow)
+  );
+}
+
+.entry:hover h3,
+.entry:focus-within h3 {
+  color: var(--yellow);
+  text-shadow: 0 0 15px var(--glow);
+}
+
+.entry:hover .ticks {
+  opacity: .9;
+}
+
+
+/* ===================================
+   11. ARCHIVE SECTION
+=================================== */
+
+.sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 32px 0 18px;
+  gap: 20px;
+}
+
+.sectionhead h2 {
+  font-size: clamp(32px, 4.5vw, 65px);
+  line-height: 1.05;
+  letter-spacing: -.05em;
+  margin: 7px 0 0;
+}
+
+.index {
+  color: var(--yellow);
+  font: 12px/1.5 var(--osd);
+  text-align: right;
+}
+
+.index span {
+  color: var(--muted);
+}
+
+.archive {
+  display: grid;
+  grid-template-columns:
+    repeat(12, minmax(0, 1fr));
+
+  column-gap: clamp(14px, 2.5vw, 40px);
+  row-gap: 75px;
+  align-items: start;
+
+  padding: 60px 0 90px;
+}
+
+
+/* ===================================
+   12. ASYMMETRICAL POSITIONING
+=================================== */
+
+.entry {
+  min-width: 0;
+  transition: transform .45s ease;
+}
+
+.entry > a {
+  display: block;
+}
+
+.entry:hover,
+.entry:focus-within {
+  transform: translateY(-5px);
+}
+
+.entry:nth-child(1) {
+  grid-column: 1 / 7;
+}
+
+.entry:nth-child(2) {
+  grid-column: 8 / 13;
+  margin-top: 105px;
+}
+
+.entry:nth-child(3) {
+  grid-column: 2 / 6;
+}
+
+.entry:nth-child(4) {
+  grid-column: 7 / 12;
+  margin-top: 45px;
+}
+
+.entry:nth-child(5) {
+  grid-column: 1 / 8;
+}
+
+.entry:nth-child(6) {
+  grid-column: 9 / 13;
+  margin-top: 95px;
+}
+
+.entry:nth-child(7) {
+  grid-column: 1 / 5;
+  margin-top: 40px;
+}
+
+.entry:nth-child(8) {
+  grid-column: 6 / 12;
+}
+
+.entry:nth-child(9) {
+  grid-column: 3 / 10;
+}
+
+
+/* ===================================
+   13. ARTICLE TYPOGRAPHY
+=================================== */
+
+.meta {
+  margin-top: 14px;
+  font: 11px/1.6 var(--osd);
+  letter-spacing: .09em;
+  color: var(--yellow);
+}
+
+.entry h3 {
+  color: var(--white);
+  font-family: var(--display);
+
+  font-size: clamp(25px, 3vw, 44px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+
+  margin: 9px 0 12px;
+
+  transition:
+    color .3s,
+    text-shadow .3s;
+}
+
+.entry p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 47ch;
+  margin: 0;
+}
+
+.end-marker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 15px 0 30px;
+
+  font: 11px var(--osd);
+  color: var(--muted);
+}
+
+
+/* ===================================
+   14. UTILITY PANELS
+=================================== */
+
+.utility {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+
+  margin-top: 25px;
+}
+
+.utility > section {
+  position: relative;
+  background: var(--panel);
+  padding: clamp(24px, 4vw, 55px);
+}
+
+.utility .newsletter {
+  grid-row: span 2;
+  background: #14140c;
+  border-left: 3px solid var(--yellow);
+}
+
+.utility h2 {
+  font-size: clamp(32px, 4vw, 58px);
+  font-weight: 500;
+  letter-spacing: -.05em;
+  line-height: 1.05;
+  margin: 15px 0;
+}
+
+.utility p {
+  color: var(--muted);
+  max-width: 45ch;
+}
+
+.newsletter form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 30px;
+}
+
+.newsletter input {
+  flex: 1;
+  min-width: 150px;
+  padding: 15px;
+
+  border: 1px solid var(--line);
+  background: var(--black);
+  color: var(--yellow);
+  font: 12px var(--osd);
+
+  transition: box-shadow .25s;
+}
+
+.newsletter input:focus {
+  box-shadow: 0 0 15px var(--glow);
+}
+
+.newsletter button {
+  background: var(--yellow);
+  color: var(--black);
+  border: 1px solid var(--yellow);
+  padding: 15px 22px;
+  cursor: pointer;
+  font: 13px var(--osd);
+  text-transform: uppercase;
+
+  transition: box-shadow .25s;
+}
+
+.newsletter button:hover {
+  box-shadow:
+    0 0 10px var(--glow),
+    0 0 25px var(--glow);
+}
+
+.panel-decoration {
+  display: flex;
+  align-items: center;
+  margin-top: 55px;
+
+  color: var(--yellow);
+  font: 10px var(--osd);
+}
+
+
+/* ===================================
+   15. FOOTER
+=================================== */
+
+footer {
+  padding: 45px 0 25px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  color: var(--muted);
+  font: 12px var(--osd);
+  text-transform: uppercase;
+
+  padding: 22px 0;
+}
+
+footer .system-bar {
+  border-top: 1px solid var(--line);
+  border-bottom: none;
+}
+
+
+/* ===================================
+   16. TABLET RESPONSIVE DESIGN
+=================================== */
+
+@media (max-width: 800px) {
+
+  .mast {
+    flex-wrap: wrap;
+  }
+
+  .primary {
+    width: 100%;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 35px 0 55px;
+  }
+
+  .archive {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 45px 20px;
+    padding: 40px 0 60px;
+  }
+
+  .archive .entry:nth-child(n) {
+    grid-column: auto;
+    margin-top: 0;
+  }
+
+  .archive .entry:nth-child(even) {
+    margin-top: 30px;
+  }
+
+  .archive .entry:last-child {
+    grid-column: 1 / -1;
+    max-width: 85%;
+  }
+
+  .utility {
+    grid-template-columns: 1fr;
+  }
+
+  .utility .newsletter {
+    grid-row: auto;
+  }
+
+}
+
+
+/* ===================================
+   17. MOBILE RESPONSIVE DESIGN
+=================================== */
+
+@media (max-width: 480px) {
+
+  .system-bar {
+    font-size: 9px;
+  }
+
+  .system-bar span:nth-child(2) {
+    display: none;
+  }
+
+  .archive {
+    grid-template-columns: 1fr;
+  }
+
+  .archive .entry:nth-child(n) {
+    grid-column: 1;
     margin: 0;
-    padding: 0.5em 1em;
-    cursor: pointer;
+    max-width: none;
+  }
+
+  .archive .entry:nth-child(even) {
+    margin-left: 5%;
+  }
+
+  .archive .entry:nth-child(odd) {
+    margin-right: 5%;
+  }
+
+  .sectionhead h2 {
+    font-size: 32px;
+  }
+
+  .frame-label,
+  .frame-footer,
+  .meta {
+    font-size: 10px;
+  }
+
+  .viewfinder {
+    inset: 8px;
+    --corner: 12px;
+  }
+
+  .osd {
+    font-size: 9px;
+  }
+
+  .osd-bottom {
+    bottom: 18px;
+    right: 18px;
+  }
+
 }
-header.site-header {
-    cursor: url("https://media.tenor.com/nlKv7O8tznQAAAAi/eyeball.gif")
+
+
+/* ===================================
+   18. REDUCED MOTION
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
 }
-h1 {
-    color:blue
+
+/* ===================================
+   TYPOGRAPHY REVISION
+=================================== */
+
+:root {
+  --display: 'Share Tech Mono', monospace;
+  --mono: 'Share Tech Mono', monospace;
+  --osd: 'Share Tech Mono', monospace;
+}
+
+/* Hero headline */
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: .95;
+}
+
+/* Article and section headings */
+
+.entry h3,
+.sectionhead h2,
+.utility h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.05;
+}
+
+/* Body text */
+
+.hero p,
+.entry p,
+.utility p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* Navigation */
+
+.primary,
+.secondary {
+  font-family: var(--display);
+  letter-spacing: .05em;
+}
+
+/* Masthead */
+
+.logo {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -.08em;
+}
+
+.hero h1,
+.entry h3,
+.sectionhead h2,
+.utility h2 {
+  text-shadow: 0 0 8px rgba(234, 234, 227, .12);
+}
+
+.entry:hover h3 {
+  color: var(--yellow);
+
+  text-shadow:
+    0 0 4px rgba(244, 230, 0, .6),
+    0 0 12px rgba(244, 230, 0, .3),
+    0 0 24px rgba(244, 230, 0, .15);
 }
