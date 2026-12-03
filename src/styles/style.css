@@ -1090,3 +1090,61 @@ footer .system-bar {
     0 0 12px rgba(244, 230, 0, .3),
     0 0 24px rgba(244, 230, 0, .15);
 }
+
+/* Homepage film archive */
+#featured-film[hidden],
+#film-filters[hidden],
+#film-archive:empty {
+  display: none;
+}
+
+#film-filters button {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--white);
+  cursor: pointer;
+  font: inherit;
+  padding: 6px 9px;
+}
+
+#film-filters button:hover,
+#film-filters button[aria-pressed="true"] {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.archive-status {
+  color: var(--muted);
+  font: 13px/1.5 var(--osd);
+  margin: 16px 0;
+}
+
+#film-archive {
+  padding-top: 24px;
+}
+
+#film-archive .still {
+  --ratio: 2 / 3;
+  max-width: 320px;
+}
+
+#featured-film .poster-unavailable,
+#film-archive .poster-unavailable {
+  position: absolute;
+  inset: 0;
+  place-content: center;
+  text-align: center;
+  color: var(--muted);
+}
+
+#featured-film .poster-unavailable:not([hidden]),
+#film-archive .poster-unavailable:not([hidden]) {
+  display: grid;
+}
+
+@media (min-width: 481px) and (max-width: 800px) {
+  #film-archive .entry:last-child:nth-child(even) {
+    grid-column: auto;
+    max-width: none;
+  }
+}
