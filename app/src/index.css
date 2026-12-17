@@ -1085,12 +1085,7 @@ footer .system-bar {
     0 0 24px rgba(244, 230, 0, .15);
 }
 
-/* Homepage film archive */
-#featured-film[hidden],
-#film-filters[hidden],
-#film-archive:empty {
-  display: none;
-}
+
 
 #film-filters button {
   background: transparent;
